@@ -127,6 +127,7 @@ charts, which is precisely why no consistent orientation exists.
 ## Citation
 
 If you use this package, please cite the paper above or the package:
+```
 @software{paluzo_hidalgo_2026_22005040,
   author       = {Paluzo-Hidalgo, Eduardo},
   title        = {atlasae: autoencoder atlases, tangent bundles, and
@@ -139,6 +140,7 @@ If you use this package, please cite the paper above or the package:
   doi          = {10.5281/zenodo.22005040},
   url          = {https://doi.org/10.5281/zenodo.22005040},
 }
+```
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
