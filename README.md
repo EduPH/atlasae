@@ -44,6 +44,10 @@ pip install -e ".[tda]"     # + dreimac/ripser/persim for cover constructions
   tangent-restricted differential error entering the stability theory.
 - **`save_atlas` / `load_atlas`** — persist trained atlases and reload them
   bit-identically.
+- **`plot_atlas` / `plot_chart_transitions`** — the figure the method
+  deserves: each chart's latent coordinates in its own cell, one line per
+  overlap component joining the cells it relates, coloured by the sign of
+  `det dT_ji`.
 - Cover constructions (landmark, geodesic, good covers of standard manifolds).
 
 ## Quick start
@@ -65,6 +69,9 @@ frames = pca_tangent_frames(pts, d=2, k=25)
 eta = compare_eta(system, pts, assign, frames_pca=frames)   # theorem hypotheses
 result = check_orientability(system, pts, assign, eps_cluster=1.0, min_points=5)
 print(eta['eta_pca'], result['is_orientable'])
+
+from atlasae import plot_atlas                  # and look at what you trained
+plot_atlas(system).savefig("s2_atlas.png", dpi=200, bbox_inches="tight")
 ```
 
 See `examples/quickstart.py` for the same script ready to run.
@@ -74,6 +81,48 @@ discarded as boundary noise. Discarding can only bias the verdict toward
 *orientable* (deleting nerve edges destroys odd cycles but never creates
 them), so keep it small — the paper uses and recommends `min_points=5` and
 documents what goes wrong at larger values.
+
+## Seeing the atlas
+
+```python
+from atlasae import sign_constancy_report, plot_atlas
+
+report = sign_constancy_report(system)          # the expensive part
+fig = plot_atlas(system, rows=report["rows"])   # data | charts + nerve | recon
+fig.savefig("atlas.png", dpi=200, bbox_inches="tight")
+```
+
+![A trained two-chart Möbius atlas](docs/mobius_atlas.png)
+
+*The trained two-chart Möbius atlas of the paper. Left, the sample coloured by
+chart; right, its reconstruction, drawn to the same scale and reporting
+`ε = 0.022`. Middle, the two latent charts: their overlap falls into three
+components, and one of them (red) reverses orientation while the other two
+(blue) preserve it. No assignment of ±1 to the two charts can match all three
+signs at once — that failure is the non-orientability, and it is read straight
+off the picture.*
+
+The outer panels share one projection, one viewing angle and one set of axis
+limits, so a faithful reconstruction overlays the data and a poor one visibly
+departs from it; the panel title reports the atlas's sup reconstruction error
+`ε` so the comparison can be read off rather than eyeballed.
+
+Blue is `+1` (orientation preserving), red is `-1` (reversing), dashed orange
+means both signs were seen on one component — a diagnostic, not a verdict.
+Edges whose sign is *certified* constant between the sample points are solid;
+uncertified ones are thin and pale, so the picture separates what is proved
+from what is merely observed. Above twelve charts the nerve is drawn as a sign
+matrix instead of a hairball.
+
+The signs come from `sign_constancy_report`, the same computation the
+certificate uses, so the figure and the verdict can never disagree. Pass
+`rows=` to reuse a report; omit it and one is computed for you.
+
+`examples/plot_mobius_atlas.py` trains a two-chart Möbius atlas from scratch
+and produces this figure end to end, printing the sign and margin of every
+overlap component as it goes. The number of components depends on the sample,
+but the pattern does not: both signs always appear between the same two
+charts, which is precisely why no consistent orientation exists.
 
 ## Citation
 
