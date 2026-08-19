@@ -126,9 +126,19 @@ charts, which is precisely why no consistent orientation exists.
 
 ## Citation
 
-If you use this package, please cite the paper above; citation metadata for
-the software itself is in [`CITATION.cff`](CITATION.cff).
-
+If you use this package, please cite the paper above or the package:
+@software{paluzo_hidalgo_2026_22005040,
+  author       = {Paluzo-Hidalgo, Eduardo},
+  title        = {atlasae: autoencoder atlases, tangent bundles, and
+                   Stiefel-Whitney classes from data
+                  },
+  month        = aug,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v0.1.0},
+  doi          = {10.5281/zenodo.22005040},
+  url          = {https://doi.org/10.5281/zenodo.22005040},
+}
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
