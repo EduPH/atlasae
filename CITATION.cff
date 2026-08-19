@@ -9,8 +9,6 @@ authors:
   - family-names: Paluzo-Hidalgo
     given-names: Eduardo
     email: epaluzo@us.es
-  - family-names: Ike
-    given-names: Yuichi
 keywords:
   - manifold learning
   - autoencoder
